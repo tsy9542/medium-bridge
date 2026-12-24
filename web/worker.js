@@ -9,7 +9,19 @@ async function read(r,max){
  for(;;){const {done,value}=await reader.read();if(done)break;n+=value.length;if(n>max){await reader.cancel();throw Error()}data+=d.decode(value,{stream:true})}
  return data+d.decode()
 }
+const pages='https://tsy9542.github.io'
 export default {async fetch(req,env,ctx){
+ const url=new URL(req.url)
+ if(req.headers.get('Origin')===pages&&['/convert','/publish'].includes(url.pathname)){
+  const cors={'Access-Control-Allow-Origin':pages,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type, X-Bridge','Access-Control-Max-Age':'600','Vary':'Origin'}
+  if(req.method==='OPTIONS')return new Response(null,{status:204,headers:cors})
+  const result=await handle(req,env,ctx)
+  for(const [name,value] of Object.entries(cors))result.headers.set(name,value)
+  return result
+ }
+ return handle(req,env,ctx)
+}}
+async function handle(req,env,ctx){
  const u=new URL(req.url)
  if(req.method==='GET'&&['/','/app.js'].includes(u.pathname)){
   const js=u.pathname!=='/'
@@ -17,7 +29,7 @@ export default {async fetch(req,env,ctx){
  }
  if(['GET','HEAD'].includes(req.method)&&u.pathname.startsWith('/import/'))return servePage(u.pathname,env.BUCKET,req.method==='HEAD')
  if(!['/convert','/publish'].includes(u.pathname)||req.method!=='POST')return error('Not found',404)
- if(req.headers.get('X-Bridge')!=='1'||(req.headers.get('Origin')&&req.headers.get('Origin')!==u.origin))return error('Forbidden',403)
+ if(req.headers.get('X-Bridge')!=='1'||(req.headers.get('Origin')&&![pages,u.origin].includes(req.headers.get('Origin'))))return error('Forbidden',403)
  if(u.pathname==='/publish'){
   let data
   try{data=JSON.parse(await read(req,18000000))}catch{return error('內容格式不符或超過 18 MB。')}
@@ -38,4 +50,4 @@ export default {async fetch(req,env,ctx){
   }
  }catch{}
  return error('無法讀取這個網址。可能是連線逾時、來源限制或頁面超過 2.5 MB，請改貼內文。',422)
-}}
+}

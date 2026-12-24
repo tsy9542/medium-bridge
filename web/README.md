@@ -1,6 +1,6 @@
 # Medium Bridge Web
 
-[開啟網頁版](https://medium-bridge.aptmarmot.chatgpt.site)
+[開啟網頁版](https://tsy9542.github.io/medium-bridge/)
 
 網頁版不需要安裝 Python。貼上公開文章網址並按「轉換文章」。也可以從瀏覽器選取文章，用「貼上內文」轉換已複製的圖文。切換為純文字編輯會清除富文字格式。純文字支援用三個反引號包圍的程式碼區塊。
 
@@ -22,3 +22,7 @@
 使用 Node.js 22 或更新版本，在此目錄執行 `npm ci`、`npm test`、`npm run build`，產出 `dist/server/index.js`。這是含前端資源的 Cloudflare Worker ES module。需綁定 R2 儲存桶至 BUCKET 才能建立匯入網址。單獨開啟 index.html 無法執行轉換。此版本預期使用隔離且禁止存取私有網路的 Workers 環境，請勿在可存取內網的伺服器上直接提供 URL 擷取功能。公開部署時建議依流量設定速率限制。
 
 HTML 解析使用 linkedom 與 Mozilla Readability，ZIP 使用 fflate。測試涵蓋網址檢查、文章清理以及程式碼與圖表擷取。Medium 端的貼上結果依編輯器版本而異。
+
+## GitHub Pages
+
+建置也會輸出 `dist/pages/`，將其中的 index.html 和 app.js 一起發布到 `tsy9542.github.io/medium-bridge/`。GitHub Pages 只提供前端，讀取公開網址與建立 24 小時匯入頁由 [Sites 後端](https://medium-bridge.aptmarmot.chatgpt.site/) 處理。若自行部署，請同步調整 client.js 的 API 網址和 worker.js 允許的來源。

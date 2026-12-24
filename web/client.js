@@ -1,3 +1,4 @@
+const api=location.origin==='https://tsy9542.github.io'?'https://medium-bridge.aptmarmot.chatgpt.site':''
 import {zipSync,strToU8} from 'fflate'
 import {extract,esc,safe} from './article.js'
 const $=id=>document.getElementById(id)
@@ -34,7 +35,7 @@ $('form').onsubmit=async e=>{
    d=pasteHTML?extract(pasteHTML,url,true):textData($('body').value);d.url=url;d.title=$('title').value.trim()||d.title
   }else{
    if(!url)throw Error('請使用完整的公開網址，例如 https://example.com/post')
-   const r=await fetch('/convert',{method:'POST',body:url,headers:{'X-Bridge':'1'},signal:AbortSignal.timeout(35000)})
+   const r=await fetch(api+'/convert',{method:'POST',body:url,headers:{'X-Bridge':'1'},signal:AbortSignal.timeout(35000)})
    const result=await r.json();if(!r.ok)throw Error(result.message||'無法解析文章。');d=result
   }
   await show(d)
@@ -156,7 +157,7 @@ function setupImport(d){
    })
    const body=JSON.stringify({title:d.title,url:d.url,blocks})
    if(new Blob([body]).size>18000000)throw Error('文章和圖片超過 18 MB，請分段處理。')
-   const r=await fetch('/publish',{method:'POST',headers:{'X-Bridge':'1','Content-Type':'application/json'},body,signal:AbortSignal.timeout(65000)})
+   const r=await fetch(api+'/publish',{method:'POST',headers:{'X-Bridge':'1','Content-Type':'application/json'},body,signal:AbortSignal.timeout(65000)})
    const result=await r.json()
    if(!r.ok)throw Error(result.message||'暫存失敗')
    $('share').value=result.link;$('checkPage').href=result.link;$('ready').hidden=false
