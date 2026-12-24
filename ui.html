@@ -1,0 +1,88 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Medium Bridge · 文章轉貼工作台</title>
+<style>
+*{box-sizing:border-box}body{--green:#116047;--edge:#dedfd7;margin:0;background:#f6f6f1;color:#202921;font:15px/1.65 system-ui,"Microsoft JhengHei",sans-serif}header{border-bottom:1px solid var(--edge);background:#fff}header>div,main{width:min(1200px,93%);margin:auto}header>div,.row,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header>div{height:72px}.brand{font:bold 25px Georgia;letter-spacing:-1px}.spacer{flex:1}header small{color:#637369}a{color:var(--green);text-underline-offset:4px}button,.btn{font:inherit;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block;padding:10px 17px;border:1px solid #cdd4ce;border-radius:9px;background:white;color:#203a30;transition:.15s}button:hover,.btn:hover{background:#e6f1ea;border-color:#8ba79c}.primary{background:var(--green);border-color:var(--green);color:white}.primary:hover{background:#084834}button:disabled{opacity:.5;cursor:wait}main{margin:38px auto 100px}h1,h2,h3,p{margin:0 0 14px}h1{font-size:30px;letter-spacing:-1px}.eyebrow{font-size:12px;font-weight:700;color:var(--green);letter-spacing:2px}.lead{font-size:16px;color:#56625c}.box,article{background:#fff;border:1px solid var(--edge);border-radius:15px}.box{padding:22px;margin-bottom:16px}.grid{display:grid;grid-template-columns:minmax(0,1fr) 332px;gap:24px;align-items:start}aside{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}aside h2{font-size:17px}aside p,small{color:#68736c;font-size:13px}aside button{width:100%;margin:4px 0}.tools button,.tools a{font-size:12px;padding:5px 11px}.tools{font:600 12px system-ui;color:#51645b;padding-bottom:10px}.asset{margin:26px 0;padding:14px;background:#f4f6f3;border-radius:10px;border:1px solid #e1e6e1}.asset pre{margin:0;white-space:pre;overflow:auto;border-radius:7px;padding:17px;background:#192e2a;color:#edfff3;font:14px/1.65 monospace}.asset img{display:block;width:100%;height:auto;border-radius:5px}.asset figcaption{font:14px/1.6 system-ui;color:#627168;margin-top:10px}.asset.active{outline:2px solid var(--green)}article{padding:clamp(22px,4vw,62px);font:19px/1.7 Georgia,serif;overflow-wrap:anywhere}article h1{font:700 clamp(29px,3.1vw,46px)/1.12 Georgia;margin:0 0 24px}article h2,article h3{font:700 26px/1.3 system-ui;margin-top:1.5em}article h3{font-size:21px}article code{font-size:.84em;background:#f1f2eb}article p{margin:0 0 1.1em}article li{margin-bottom:8px}article blockquote{border-left:3px solid #558878;margin:0;padding-left:20px}#home{max-width:800px;margin:10vh auto}#home h1{font-size:clamp(32px,5vw,48px);line-height:1.28}input{font:inherit;border:1px solid #cdd4ce;border-radius:9px;padding:10px;min-width:180px;flex:1}#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#132e24;color:white;padding:12px 24px;border-radius:10px;box-shadow:0 5px 22px #0002;z-index:10;width:max-content;max-width:92%}#notice{color:#90431a}#notice:empty{display:none}.counts{display:flex;gap:10px;margin:0 0 18px}.counts span{flex:1;text-align:center;border-radius:8px;background:#edf3ec;font-size:12px;padding:9px 0}.counts b{display:block;font-size:23px;color:var(--green)}.section{padding:12px 0 20px}.step{display:flex;align-items:center;gap:10px;margin-top:8px}.step button{width:auto}.step span{flex:1;text-align:center;font-size:13px}#status{margin-top:14px;color:var(--green)}details{margin-top:18px}summary{cursor:pointer;font-weight:600;font-size:14px}details p{margin:8px 0}#links button{display:flex;text-align:left;font-weight:400;gap:12px;border:0;border-bottom:1px solid #eee;border-radius:0;padding:8px}#links b{color:var(--green);font:14px monospace}#intro{margin-bottom:23px}#intro h1{margin:0}.pill{color:var(--green);font-weight:600;background:#edf4ed;border-radius:30px;padding:5px 12px;font-size:13px}progress{accent-color:var(--green);width:100%}[hidden]{display:none!important}
+@media(max-width:850px){.grid{display:flex;flex-direction:column}aside{position:static;order:-1;width:100%;max-height:none}article{width:100%}header small{display:none}main{margin-top:20px}.brand{font-size:21px}.tools{gap:6px}#links{max-height:150px;overflow:auto}.box{padding:16px}#home{margin:5vh auto}}
+</style>
+<header><div><svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="9" fill="#116047"/><path d="M7 26V14a5.5 5.5 0 0111 0v12m0-12a5.5 5.5 0 0111 0v12" stroke="#fff" stroke-width="3"/><circle cx="29" cy="26" r="3" fill="#ffbd72"/></svg><span class="brand">Medium Bridge</span><small>文章轉貼工作台</small><span class="spacer"></span><a href="https://medium.com/new-story" target="_blank" rel="noopener" class="btn">開啟 Medium ↗</a></div></header>
+<main>
+<section id="home" hidden><p class="eyebrow">SEREN　 /　文章工具</p><h1>把文章帶到 Medium，<br>連同每一張圖和每一行程式碼。</h1><p class="lead">貼上個人網站的中英文筆記網址，產生可複製的正文與獨立圖檔。</p>
+<form id="form" class="box"><label for="url"><b>文章網址</b></label><div class="row" style="margin:12px 0"><input type="url" id="url" required placeholder="https://tsy9542.github.io/en/blog/…"><button class="primary" id="go">轉換文章 →</button></div><small>支援 tsy9542.github.io 的 /blog/ 和 /en/blog/ 單篇文章。所有轉換都在本機執行。</small><div id="status" role="status"></div></form>
+<div class="row">試用範例 <button data-slug="markdown-paste-kit">程式碼與圖片</button><button data-slug="architecture-request-path">流程圖</button><button data-slug="quorum-failure-domains">互動圖表與表格</button></div></section>
+<section id="result" hidden><div id="intro" class="row"><h1>文章預覽</h1><span class="pill" id="mode"></span><span class="spacer"></span><a id="origin" target="_blank" rel="noopener">檢視原文 ↗</a><button id="again">轉換其他文章</button></div>
+<div class="grid"><article id="story"></article>
+<aside><div class="box"><h2>轉貼到 Medium</h2><div id="counts" class="counts"></div>
+<p id="notice"></p>
+<button class="primary" id="copyAll">複製整篇文章</button>
+<label style="display:block;font-size:13px;margin-top:10px"><input id="embed" style="min-width:0;accent-color:#116047" type="checkbox" checked> 一併複製圖片（實驗功能）</label><p style="margin-top:8px">貼到空白草稿後請核對數量。若圖片消失，取消勾選再複製，搜尋「〔」定位補圖。若程式碼跑版，可逐段貼上。</p>
+<button id="separate">逐段複製 →</button>
+<div id="wizard" hidden><div class="step"><button id="prev">←</button><span id="num"></span><button id="next">→</button></div><progress id="progress"></progress><p id="guide"></p><button id="current" class="primary"></button></div>
+<button id="archive">下載素材包 .zip ↓</button><button id="canonical">複製原文網址</button>
+<details><summary>如何保留格式與原始網址？</summary><p>逐段模式會依序提供標題、內文、程式碼與 PNG。每次在 Medium 新行貼上，再回來按下一步。程式碼請先建立程式碼區塊再貼上純文字。圖說會接在圖片後面。</p><p>若瀏覽器不支援貼圖，改用 Medium 的圖片上傳功能。素材包內的 index.html 是靜態備份，不能直接貼進 Import 網址欄位。</p><p>在 Medium 草稿的更多設定中找到 Canonical link，填入原文網址。發表前確認連結、圖說和 AI 揭露文字。</p></details></div>
+<div class="box"><h2>素材索引</h2><div id="links"></div></div></aside></div></section></main>
+<div id="toast" hidden role="status"></div>
+<script>
+(()=>{
+const D=DATA_HERE,token='TOKEN_HERE', $=id=>document.getElementById(id);
+let timer;
+function toast(t){clearTimeout(timer);$('toast').textContent=t;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,3600)}
+function make(tag,text){let e=document.createElement(tag);if(text!=null)e.textContent=text;return e}
+function btn(t,fn){let b=make('button',t);b.onclick=fn;return b}
+function save(uri,name){let a=make('a');a.href=uri;a.download=name;a.click()}
+function esc(t){return make('span',t).innerHTML}
+function bytes(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+async function copy(value,type='text'){
+ try{
+ if(type==='png'){await navigator.clipboard.write([new ClipboardItem({'image/png':new Blob([bytes(value)],{type:'image/png'})})])}
+ else if(type==='html'){
+ const el=make('div');el.innerHTML=value;el.querySelectorAll('img').forEach(i=>i.replaceWith(i.alt));el.style='position:fixed;left:-99999px;top:0;width:800px';document.body.append(el);let plain=el.innerText;el.remove();
+ await navigator.clipboard.write([new ClipboardItem(Object.fromEntries([['text/html',value],['text/plain',plain]].map(([k,v])=>[k,new Blob([v],{type:k})])))])
+ }else await navigator.clipboard.writeText(value);
+ toast(type==='png'?'已複製 PNG，請到 Medium 貼上':'已複製，請到 Medium 貼上');return true
+ }catch{
+ if(type==='png'){save('data:image/png;base64,'+value,'medium-image.png');toast('無法寫入剪貼簿，已改為下載圖片。');return false}
+ const el=make('div');el.contentEditable=true;el.style='position:fixed;left:-99999px;white-space:pre-wrap';if(type==='html')el.innerHTML=value;else el.innerText=value;document.body.append(el);let range=document.createRange();range.selectNodeContents(el);let sel=getSelection();sel.removeAllRanges();sel.addRange(range);let ok=document.execCommand('copy');el.remove();toast(ok?'已複製':'請允許剪貼簿權限或手動選取正文複製');return ok
+ }}
+if(!D){
+ $('home').hidden=false;
+ document.querySelectorAll('[data-slug]').forEach(e=>e.onclick=()=>{$('url').value='https://tsy9542.github.io/en/blog/'+e.dataset.slug+'/';$('form').requestSubmit()});
+ $('form').onsubmit=async e=>{e.preventDefault();if($('go').disabled)return;$('go').disabled=true;$('status').textContent='正在載入文章並擷取圖表，請稍候…';
+ try{let r=await fetch('/convert',{method:'POST',headers:{'X-Bridge':token},body:$('url').value});let html=await r.text();if(!r.ok)throw Error(html);document.open();document.write(html);document.close()}catch(err){$('status').textContent=err.message;$('go').disabled=false}};
+}else{
+ document.title=D.title+' · Medium Bridge';$('result').hidden=false;$('mode').textContent=token?'轉換完成':'離線版';$('origin').href=D.url;$('again').hidden=!token;$('again').onclick=()=>location.reload();
+ let article=$('story'),title=make('h1',D.title);article.append(title);
+ const steps=[{kind:'標題',val:D.title,type:'text',el:title}],name={code:'程式碼',image:'圖片',chart:'圖表',table:'表格'};
+ const inserts=[];let full=title.outerHTML,buffer='',anchor,codeCount=0,images=0,charts=0;
+ function flush(){if(buffer){steps.push({kind:'內文',val:buffer,type:'html',el:anchor});buffer='';anchor=null}}
+ D.blocks.forEach((b,i)=>{
+ if(b.type==='text'){article.insertAdjacentHTML('beforeend',b.html);buffer+=b.html+'\n';anchor=anchor||article.lastElementChild;full+=b.html+'\n';return}
+ flush();let n=String(i+1).padStart(3,'0'),kind=name[b.type],label=n+' · '+kind;
+ let f=make('figure'),bar=make('div');bar.className='tools';f.className='asset';bar.append(make('span',label),Object.assign(make('span'),{className:'spacer'}));f.append(bar);article.append(f);
+ let jump=btn('',()=>{f.scrollIntoView({behavior:'smooth',block:'center'});f.classList.add('active');setTimeout(()=>f.classList.remove('active'),1700)});jump.append(make('b',n),make('span',kind+(b.lang?' · '+b.lang:'')));$('links').append(jump);
+ if(b.type==='code'){
+ codeCount++;f.append(make('pre',b.text));bar.append(btn('複製原碼',()=>copy(b.text)),btn('TXT ↓',()=>save('data:text/plain;charset=utf-8,'+encodeURIComponent(b.text),n+'-code.txt')));
+ full+='<pre>'+esc(b.text)+'</pre>\n';steps.push({kind:label,val:b.text,type:'text',el:f});
+ }else{
+ if(b.type==='image')images++;else charts++;
+ let mark='〔'+label+'〕';full+='<p>'+mark+'</p>\n';if(b.png)inserts.push([mark,b.src||'data:image/png;base64,'+b.png]);
+ if(b.png){
+ let img=make('img');img.src='data:image/png;base64,'+b.png;img.alt=b.label;f.append(img);bar.append(btn('複製圖片',()=>copy(b.png,'png')),btn('PNG ↓',()=>save(img.src,n+'-'+b.type+'.png')));
+ steps.push({kind:label,val:b.png,type:'png',el:f})
+ }else{f.append(make('p','擷取失敗，請從原文補上此圖。'));steps.push({kind:label,val:mark,type:'text',el:f})}
+ if(b.label){f.append(make('figcaption',b.label));buffer='<p><em>'+esc(b.label)+'</em></p>';anchor=f;full+=buffer}
+ }
+ });flush();
+ for(let [t,v] of [['程式碼',codeCount],['圖片',images],['圖表與表格',charts]]){let cell=make('span');cell.append(make('b',v),t);$('counts').append(cell)}
+ $('notice').textContent=D.warnings.join('　');$('copyAll').onclick=()=>{let content=full;if($('embed').checked)for(const [mark,src] of inserts){let img=make('img');img.src=src;img.alt=mark;content=content.replace('<p>'+mark+'</p>',()=>'<p>'+img.outerHTML+'</p>')}copy(content,'html')};$('canonical').onclick=()=>copy(D.url);
+ $('archive').onclick=()=>save('data:application/zip;base64,'+D.archive,'medium-'+D.url.split('/').filter(Boolean).pop()+'.zip');
+ let pos=0;
+ function show(){
+ let step=steps[pos];$('prev').disabled=pos===0;$('next').disabled=pos===steps.length-1;$('num').textContent=(pos+1)+' / '+steps.length;$('progress').value=(pos+1)/steps.length;
+ $('guide').textContent=step.type==='png'?'在獨立的空白行貼上圖片。':step.kind.includes('程式碼')?'先在 Medium 建立程式碼區塊，再貼上原碼。':step.kind==='標題'?'先將標題貼到 Medium 的標題欄。':'在新行貼上內文，保留文字格式。';
+ $('current').textContent='複製'+step.kind;$('current').onclick=async()=>{if(await copy(step.val,step.type))$('current').textContent=pos===steps.length-1?'已複製最後一段 ✓':'已複製，貼上後按 →'};
+ if(innerWidth>850)step.el.scrollIntoView({block:'center',behavior:'smooth'})
+ }
+ $('separate').onclick=()=>{$('wizard').hidden=!$('wizard').hidden;$('separate').textContent=$('wizard').hidden?'逐段複製 →':'收起逐段複製';if(!$('wizard').hidden)show()};
+ $('prev').onclick=()=>{if(pos>0){pos--;show()}};$('next').onclick=()=>{if(pos+1<steps.length){pos++;show()}};
+}
+})();</script></html>
