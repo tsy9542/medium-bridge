@@ -1,5 +1,11 @@
 # Medium Bridge
 
+**[直接使用網頁版](https://medium-bridge.aptmarmot.chatgpt.site)** · [網頁版說明與原始碼](web/)
+
+貼上公開文章網址或直接貼入正文，整理成適合 Medium 草稿的段落、程式碼、表格與圖片。網頁版免安裝，可處理不同網站的公開 HTML。若來源拒絕讀取或需要 JavaScript，請改用「貼上內文」。轉換後請檢查圖表及格式再發布。
+
+## Python 本機版（Seren 專用）
+
 將 Seren 個人網站的文章整理成能貼入 Medium 草稿的內容。支援 https://tsy9542.github.io/blog/ 和 https://tsy9542.github.io/en/blog/ 的單篇筆記。這是本機轉貼工具，不需 Medium 密碼，不會自動發文。
 
 ## 先試一篇
