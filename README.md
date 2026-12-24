@@ -2,7 +2,7 @@
 
 **[直接使用網頁版](https://medium-bridge.aptmarmot.chatgpt.site)** · [網頁版說明與原始碼](web/)
 
-貼上公開文章網址或直接貼入正文，整理成適合 Medium 草稿的段落、程式碼、表格與圖片。網頁版免安裝，可處理不同網站的公開 HTML。若來源拒絕讀取或需要 JavaScript，請改用「貼上內文」。轉換後請檢查圖表及格式再發布。
+貼上公開文章網址或直接貼入正文，整理成適合 Medium 草稿的段落、程式碼、表格與圖片。按「產生 Medium 匯入網址」可建立有效 24 小時的公開頁，供 [Medium Import](https://medium.com/p/import) 讀取。網頁版免安裝，可處理不同網站的公開 HTML。若來源拒絕讀取或需要 JavaScript，請改用「貼上內文」。轉換後請檢查圖表及格式再發布。
 
 ## Python 本機版（Seren 專用）
 

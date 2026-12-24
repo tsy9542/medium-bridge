@@ -80,6 +80,7 @@ async function raster(b){
  g.drawImage(img,0,0,c.width,c.height);return c.toDataURL()
 }
 async function show(d){
+ setupImport(d)
  let article=$('story'),index=$('index');article.replaceChildren();index.replaceChildren()
  let title=d.title?'<h1>'+esc(d.title)+'</h1>':'',html=title,files={},marks=[],count=0,codes=0,missing=0,pixels=0
  article.innerHTML=title
@@ -113,4 +114,55 @@ async function show(d){
  $('count').textContent=codes+' 段程式碼　'+(count-codes)+' 個圖表與媒體'
  $('warnings').textContent=[...d.warnings,missing?missing+' 個素材未能轉成 PNG，請對照原文或原圖連結。':''].join(' ').trim()
  $('landing').hidden=true;$('output').hidden=false;window.scrollTo(0,0)
+}
+
+function codePictures(text){
+ const [c,g]=canvas(),lines=[]
+ for(const line of text.replaceAll('\t','    ').split('\n')){
+  let s=''
+  g.font='20px monospace'
+  for(const ch of line){if(g.measureText(s+ch).width>1160){lines.push(s);s=''}s+=ch}
+  lines.push(s)
+ }
+ const out=[]
+ for(let i=0;i<lines.length;i+=55){
+  const page=lines.slice(i,i+55)
+  c.width=1800;c.height=(page.length*31+64)*1.5
+  g.scale(1.5,1.5);g.fillStyle='#172e28';g.fillRect(0,0,c.width,c.height)
+  g.fillStyle='#f5fff9';g.font='20px monospace'
+  page.forEach((line,j)=>g.fillText(line,32,50+j*31))
+  out.push({type:'image',png:c.toDataURL(),label:'Code'})
+ }
+ return out
+}
+function setupImport(d){
+ const publish=$('publish'),status=$('publishStatus'),option=$('codePicture')
+ option.checked=false;option.parentElement.hidden=!d.blocks.some(b=>b.type==='code')
+ const reset=()=>{$('ready').hidden=true;status.textContent='';publish.textContent='產生 Medium 匯入網址';$('share').value=''}
+ reset();option.onchange=reset
+ $('share').onclick=()=>$('share').select()
+ $('copyLink').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('share').value);toast('已複製網址，請貼到 Medium Import')}
+  catch{$('share').focus();$('share').select();toast('請複製已選取的網址')}
+ }
+ publish.onclick=async()=>{
+  reset();publish.disabled=option.disabled=$('back').disabled=true
+  status.textContent='正在整理圖文並建立公開匯入頁…'
+  try{
+   const blocks=d.blocks.flatMap(b=>{
+    if(b.type==='text')return {type:'text',html:b.html}
+    if(b.type==='code')return option.checked?codePictures(b.text):{type:'code',text:b.text}
+    return {type:b.type,png:b.png,src:b.src,label:b.label}
+   })
+   const body=JSON.stringify({title:d.title,url:d.url,blocks})
+   if(new Blob([body]).size>18000000)throw Error('文章和圖片超過 18 MB，請分段處理。')
+   const r=await fetch('/publish',{method:'POST',headers:{'X-Bridge':'1','Content-Type':'application/json'},body,signal:AbortSignal.timeout(65000)})
+   const result=await r.json()
+   if(!r.ok)throw Error(result.message||'暫存失敗')
+   $('share').value=result.link;$('checkPage').href=result.link;$('ready').hidden=false
+   publish.textContent='重新產生網址'
+   status.textContent='已嵌入 '+result.images+' 張圖片，有效至 '+new Date(result.expires).toLocaleString()+'。'+(result.issues.length?'第 '+result.issues.join('、')+' 個媒體未能擷取，已保留連結或標記，請先預覽。':'')
+  }catch(e){status.textContent=e.name==='TimeoutError'?'建立網址逾時，請重試。':e.message}
+  finally{publish.disabled=option.disabled=$('back').disabled=false}
+ }
 }

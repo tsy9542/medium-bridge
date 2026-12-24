@@ -1,3 +1,4 @@
+import {publish,servePage} from './imports.js'
 import {safe,extract} from './article.js'
 import home from './index.html'
 import app from './client.bundle'
@@ -8,14 +9,21 @@ async function read(r,max){
  for(;;){const {done,value}=await reader.read();if(done)break;n+=value.length;if(n>max){await reader.cancel();throw Error()}data+=d.decode(value,{stream:true})}
  return data+d.decode()
 }
-export default {async fetch(req){
+export default {async fetch(req,env,ctx){
  const u=new URL(req.url)
  if(req.method==='GET'&&['/','/app.js'].includes(u.pathname)){
   const js=u.pathname!=='/'
   return new Response(js?app:home,{headers:{'Content-Type':(js?'text/javascript':'text/html')+'; charset=utf-8','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; img-src https: data: blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"}})
  }
- if(u.pathname!='/convert'||req.method!=='POST')return error('Not found',404)
+ if(['GET','HEAD'].includes(req.method)&&u.pathname.startsWith('/import/'))return servePage(u.pathname,env.BUCKET,req.method==='HEAD')
+ if(!['/convert','/publish'].includes(u.pathname)||req.method!=='POST')return error('Not found',404)
  if(req.headers.get('X-Bridge')!=='1'||(req.headers.get('Origin')&&req.headers.get('Origin')!==u.origin))return error('Forbidden',403)
+ if(u.pathname==='/publish'){
+  let data
+  try{data=JSON.parse(await read(req,18000000))}catch{return error('內容格式不符或超過 18 MB。')}
+  try{return Response.json(await publish(data,u,env.BUCKET,ctx),{headers:{'Cache-Control':'no-store'}})}
+  catch(e){return error(/^[一-龥]/.test(e.message)?e.message:'暫存失敗，請稍後重試。',422)}
+ }
  try{
   let url=safe((await read(req,4096)).trim())
   for(let i=0;i<5;i++){
