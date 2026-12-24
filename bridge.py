@@ -16,8 +16,10 @@ ROOT=Path(__file__).resolve().parent
 SITE='https://tsy9542.github.io'
 def normalize(url):
     u=urlsplit(url.strip())
+    if u.scheme=='https' and u.netloc==SITE[8:] and u.path in ('/medium-bridge/demo','/medium-bridge/demo/','/medium-bridge/demo/index.html'):
+        return SITE+'/medium-bridge/demo/'
     if u.scheme!='https' or u.netloc!=SITE[8:] or not re.fullmatch(r'/(?:en/)?blog/[a-z0-9-]+/(?:index.html)?',u.path.rstrip('/')+'/' if not u.path.endswith('index.html') else u.path):
-        raise ValueError('請貼上 tsy9542.github.io 的單篇文章網址，例如 /en/blog/markdown-paste-kit/。')
+        raise ValueError('請貼上 tsy9542.github.io 的單篇文章網址，或使用獨立示範頁。')
     return SITE+u.path.removesuffix('index.html').rstrip('/')+'/'
 
 def convert(url):
@@ -87,7 +89,7 @@ def bundle(data):
                     parts.append(f'<img src="{stem}.png" alt="{esc(b["label"])}" style="max-width:100%">')
                 else: parts.append(f'<a href="{url}">[ {stem} ]</a>')
                 if b['label']: parts.append('<p><em>'+esc(b['label'])+'</em></p>')
-        parts.append(f'<p><a href="{url}">{url}</a></p></article>')
+        parts.append(f'<p>原文出處 · <a href="{url}">{url}</a></p></article>')
         z.writestr('index.html','\n'.join(parts))
         z.writestr('source.txt',data['url'])
     return buf.getvalue()

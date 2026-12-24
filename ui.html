@@ -8,7 +8,7 @@
 <main>
 <section id="home" hidden><p class="eyebrow">SEREN　 /　文章工具</p><h1>把文章帶到 Medium，<br>連同每一張圖和每一行程式碼。</h1><p class="lead">貼上個人網站的中英文筆記網址，產生可複製的正文與獨立圖檔。</p>
 <form id="form" class="box"><label for="url"><b>文章網址</b></label><div class="row" style="margin:12px 0"><input type="url" id="url" required placeholder="https://tsy9542.github.io/en/blog/…"><button class="primary" id="go">轉換文章 →</button></div><small>支援 tsy9542.github.io 的 /blog/ 和 /en/blog/ 單篇文章。所有轉換都在本機執行。</small><div id="status" role="status"></div></form>
-<div class="row">試用範例 <button data-slug="markdown-paste-kit">程式碼與圖片</button><button data-slug="architecture-request-path">流程圖</button><button data-slug="quorum-failure-domains">互動圖表與表格</button></div></section>
+<div class="row"><button id="sample">試用獨立示範文章</button></div></section>
 <section id="result" hidden><div id="intro" class="row"><h1>文章預覽</h1><span class="pill" id="mode"></span><span class="spacer"></span><a id="origin" target="_blank" rel="noopener">檢視原文 ↗</a><button id="again">轉換其他文章</button></div>
 <div class="grid"><article id="story"></article>
 <aside><div class="box"><h2>轉貼到 Medium</h2><div id="counts" class="counts"></div>
@@ -45,7 +45,7 @@ async function copy(value,type='text'){
  }}
 if(!D){
  $('home').hidden=false;
- document.querySelectorAll('[data-slug]').forEach(e=>e.onclick=()=>{$('url').value='https://tsy9542.github.io/en/blog/'+e.dataset.slug+'/';$('form').requestSubmit()});
+ $('sample').onclick=()=>{$('url').value='https://tsy9542.github.io/medium-bridge/demo/';$('form').requestSubmit()};
  $('form').onsubmit=async e=>{e.preventDefault();if($('go').disabled)return;$('go').disabled=true;$('status').textContent='正在載入文章並擷取圖表，請稍候…';
  try{let r=await fetch('/convert',{method:'POST',headers:{'X-Bridge':token},body:$('url').value});let html=await r.text();if(!r.ok)throw Error(html);document.open();document.write(html);document.close()}catch(err){$('status').textContent=err.message;$('go').disabled=false}};
 }else{
@@ -71,7 +71,8 @@ if(!D){
  }else{f.append(make('p','擷取失敗，請從原文補上此圖。'));steps.push({kind:label,val:mark,type:'text',el:f})}
  if(b.label){f.append(make('figcaption',b.label));buffer='<p><em>'+esc(b.label)+'</em></p>';anchor=f;full+=buffer}
  }
- });flush();
+ });
+ let credit=make('p','原文出處 · '),link=make('a',D.url);link.href=D.url;credit.append(link);article.append(credit);buffer+=credit.outerHTML;full+=credit.outerHTML;anchor=anchor||credit;flush();
  for(let [t,v] of [['程式碼',codeCount],['圖片',images],['圖表與表格',charts]]){let cell=make('span');cell.append(make('b',v),t);$('counts').append(cell)}
  $('notice').textContent=D.warnings.join('　');$('copyAll').onclick=()=>{let content=full;if($('embed').checked)for(const [mark,src] of inserts){let img=make('img');img.src=src;img.alt=mark;content=content.replace('<p>'+mark+'</p>',()=>'<p>'+img.outerHTML+'</p>')}copy(content,'html')};$('canonical').onclick=()=>copy(D.url);
  $('archive').onclick=()=>save('data:application/zip;base64,'+D.archive,'medium-'+D.url.split('/').filter(Boolean).pop()+'.zip');

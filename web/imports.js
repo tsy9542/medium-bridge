@@ -67,10 +67,12 @@ async function sweep(bucket){
  if(old.length)await bucket.delete(old)
 }
 export async function publish(data,u,bucket,ctx){
+ if(data?.rightsConfirmed!==true)throw Error('請先確認你擁有文章與素材的公開分享及轉載權限。')
  const {blocks}=data
  if(!Array.isArray(blocks)||!blocks.length||blocks.length>3000)throw Error('文章過長或沒有正文。')
  if(!bucket)throw Error('暫存服務尚未啟用，請稍後再試。')
  const origin=safe(String(data.url||'')),title=esc(String(data.title||'').trim().replace(/\s+/g,' ').slice(0,400))
+ if(data.url&&!origin)throw Error('原文網址無效，請重新確認。')
  const expires=Date.now()+TTL,id=expires+'-'+crypto.randomUUID(),prefix='imports/'+expires+'/'+id+'/',link=u.origin+'/import/'+id
  const assets=[],parts=[],issues=[]
  let total=0
@@ -110,6 +112,7 @@ export async function publish(data,u,bucket,ctx){
  }))
  if(total>12500000)throw Error('圖片合計超過 12 MB，請縮小圖片或分篇匯入。')
  if(!parts.length||(assets.length&&assets.length===issues.length&&assets.length===parts.length))throw Error('沒有可匯入的內容。')
+ if(origin)parts.push('<p>原文出處 · <a href="'+esc(origin)+'">'+esc(origin)+'</a></p>')
  const html='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>'+title+'</title><meta property="og:type" content="article"><meta property="og:title" content="'+title+'">'+(origin?'<link rel="canonical" href="'+esc(origin)+'"><meta property="og:url" content="'+esc(origin)+'">':'')+'<style>article{max-width:740px;margin:50px auto;padding:0 20px;font:19px/1.7 Georgia,serif;overflow-wrap:anywhere}img{max-width:100%;height:auto}figure{margin:24px 0}code{font:0.88em/1.6 monospace;overflow-wrap:anywhere;background:#f1f4f3}h1,h2,h3{line-height:1.25}</style></head><body><article>'+(title?'<h1>'+title+'</h1>':'')+parts.join('')+'</article></body></html>'
  await bucket.put(prefix+'index.html',html,{httpMetadata:{contentType:'text/html; charset=utf-8'}})
  ctx?.waitUntil(sweep(bucket).catch(()=>{}))

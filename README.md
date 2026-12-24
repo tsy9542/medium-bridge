@@ -2,11 +2,13 @@
 
 **[直接使用網頁版](https://tsy9542.github.io/medium-bridge/)** · [網頁版說明與原始碼](web/)
 
-貼上公開文章網址或直接貼入正文，整理成適合 Medium 草稿的段落、程式碼、表格與圖片。按「產生 Medium 匯入網址」可建立有效 24 小時的公開頁，再按「複製並前往 Medium Import」，將網址貼入 [Medium Import](https://medium.com/p/import)。網頁版免安裝，可處理不同網站的公開 HTML。若來源拒絕讀取或需要 JavaScript，請改用「貼上內文」。轉換後請檢查圖表及格式再發布。
+貼上公開文章網址或直接貼入正文，整理成適合 Medium 草稿的段落、程式碼、表格與圖片。勾選確認持有作品權利或已取得轉載授權後，按「產生 Medium 匯入網址」可建立有效 24 小時的公開頁，再按「複製並前往 Medium Import」，將網址貼入 [Medium Import](https://medium.com/p/import)。網頁版免安裝，可處理不同網站的公開 HTML。若來源拒絕讀取或需要 JavaScript，請改用「貼上內文」。轉換後請檢查圖表及格式再發布。
+
+可直接試用[獨立雨量範例](https://tsy9542.github.io/medium-bridge/demo/)。有原文網址時，工具會在文末附上出處，並在匯入頁設定 canonical。公開可讀不代表同意轉載。
 
 ## 先試一篇
 
-下載並解壓縮後，用 Chrome 或 Edge 開啟 Medium-Ready.html，即可試用已轉好的 OneNote 文章。這個檔案可單獨使用。若檔案預覽限制剪貼簿，請下載到電腦再用瀏覽器開啟。
+下載並解壓縮後，用 Chrome 或 Edge 開啟 Medium-Ready.html，即可試用已轉好的雨量示範文章。這個檔案可單獨使用。若檔案預覽限制剪貼簿，請下載到電腦再用瀏覽器開啟。
 
 ## 在電腦上執行本機工具
 
@@ -29,11 +31,11 @@
 在已安裝 requirements.txt 的 Python 環境中執行下列指令，產生可離線開啟的工作台。請指定尚未使用的輸出檔名，已有檔案會被覆寫。
 
 ```sh
-python bridge.py https://tsy9542.github.io/en/blog/markdown-paste-kit/ one-note.html
+python bridge.py https://tsy9542.github.io/medium-bridge/demo/ rainfall.html
 ```
 
 bridge.py 負責本機服務、瀏覽器渲染、截圖與 ZIP。extract.js 清理文章結構，ui.html 提供預覽及剪貼簿操作。僅監聽 127.0.0.1。讀取使用獨立的瀏覽器環境，不載入使用者現有 Cookie。資源擷取限本站，外部嵌入與未載入圖片需手動核對。互動圖表僅保留當下畫面，特別寬的表格、延遲載入的內容和自訂版型可能需要修整。大量高解析圖片會增加記憶體使用量。
 
 ## 測試範圍
 
-已在 Linux Chromium 測試三篇英文文章的內容擷取，並比對 OneNote 文章的三份原碼及剪貼簿輸出。未在 Medium 實際發布，未測試 Windows 或 macOS 啟動器。若網站版型變動，可先用三個內建範例檢查輸出。
+已在 Linux Chromium 測試三篇英文文章的內容擷取，並比對 OneNote 文章的三份原碼及剪貼簿輸出。未在 Medium 實際發布，未測試 Windows 或 macOS 啟動器。若網站版型變動，可先用獨立雨量範例檢查輸出。

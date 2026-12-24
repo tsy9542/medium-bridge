@@ -23,12 +23,13 @@ function textData(t){
  })
  return {blocks,warnings:[],url:'',title:''}
 }
-$('demo').onclick=()=>{mode(false);$('url').value='https://tsy9542.github.io/en/blog/markdown-paste-kit/';$('form').requestSubmit()}
+$('demo').onclick=()=>{mode(false);$('url').value='https://tsy9542.github.io/medium-bridge/demo/';$('form').requestSubmit()}
 $('form').onsubmit=async e=>{
  e.preventDefault();const btn=$('go');if(btn.disabled)return
  btn.disabled=true;btn.textContent='整理中…';$('status').textContent='';$('demo').disabled=true;$('paste').disabled=$('link').disabled=true
  try{
   let d, url=safe($('url').value.trim())
+  if(manual&&$('url').value.trim()&&!url)throw Error('原文網址無效，請更正或清空後再試。')
   if(manual){
    if(!$('body').value.trim())throw Error('請先貼入文章內容。')
    if(($('body').value.length+pasteHTML.length)>2500000)throw Error('請分段貼入較短的內容。')
@@ -108,10 +109,15 @@ async function show(d){
  }else{missing++;f.append('請對照原文補上此素材。')}
  if(b.label){let cap=document.createElement('figcaption');cap.textContent=b.label;f.append(cap)}
  }
+ if(d.url){
+  const source='<p>原文出處 · <a href="'+esc(d.url)+'">'+esc(d.url)+'</a></p>'
+  html+=source
+  article.insertAdjacentHTML('beforeend',source)
+ }
  function formatted(local=false){let s=html;if(local||$('embed').checked)for(let m of marks)s=s.replace('<p>'+m.mark+'</p>',()=>'<p><img style="max-width:100%" src="'+esc(local?m.local:m.src)+'" alt="'+m.mark+'"></p>');return s}
  $('copy').onclick=()=>copy(formatted(),'html')
  $('source').hidden=$('original').hidden=!d.url;$('source').onclick=()=>copy(d.url);$('original').href=d.url
- $('zip').onclick=()=>{files['index.html']=strToU8('<!doctype html><meta charset="utf-8"><title>'+esc(d.title)+'</title><article>'+formatted(true)+'</article>');if(d.url)files['source.txt']=strToU8(d.url);save(new Blob([zipSync(files,{level:1})],{type:'application/zip'}),'medium-bridge.zip')}
+ $('zip').onclick=()=>{files['index.html']=strToU8('<!doctype html><meta charset="utf-8">'+(d.url?'<link rel="canonical" href="'+esc(d.url)+'">':'')+'<title>'+esc(d.title)+'</title><article>'+formatted(true)+'</article>');if(d.url)files['source.txt']=strToU8(d.url);save(new Blob([zipSync(files,{level:1})],{type:'application/zip'}),'medium-bridge.zip')}
  $('count').textContent=codes+' 段程式碼　'+(count-codes)+' 個圖表與媒體'
  $('warnings').textContent=[...d.warnings,missing?missing+' 個素材未能轉成 PNG，請對照原文或原圖連結。':''].join(' ').trim()
  $('landing').hidden=true;$('output').hidden=false;window.scrollTo(0,0)
@@ -138,9 +144,15 @@ function codePictures(text){
 }
 function setupImport(d){
  const publish=$('publish'),status=$('publishStatus'),option=$('codePicture')
+ const rights=$('rights')
+ rights.checked=false
+ rights.disabled=false
+ publish.disabled=true
+ $('sourceInfo').textContent=d.url?'文末出處與 canonical 將指向 '+d.url:'未提供來源網址，無法附上原文出處與 canonical。已發表的文章請先返回補上原文網址。'
  option.checked=false;option.parentElement.hidden=!d.blocks.some(b=>b.type==='code')
  const reset=()=>{$('ready').hidden=true;$('copyFeedback').textContent='';publish.className='primary';status.textContent='';publish.textContent='產生 Medium 匯入網址';$('share').value=''}
  reset();option.onchange=reset
+ rights.onchange=()=>{publish.disabled=!rights.checked;if(!rights.checked)reset()}
  $('share').onclick=()=>$('share').select()
  const transfer=async go=>{
   const msg=$('copyFeedback')
@@ -160,7 +172,8 @@ function setupImport(d){
  $('copyLink').onclick=()=>transfer(false)
  $('copyGo').onclick=()=>transfer(true)
  publish.onclick=async()=>{
-  reset();publish.disabled=option.disabled=$('back').disabled=true
+  if(!rights.checked){status.textContent='請先確認你有權公開分享和轉載這篇文章與素材。';return}
+  reset();rights.disabled=publish.disabled=option.disabled=$('back').disabled=true
   status.textContent='正在整理圖文並建立公開匯入頁…'
   try{
    const blocks=d.blocks.flatMap(b=>{
@@ -168,7 +181,7 @@ function setupImport(d){
     if(b.type==='code')return option.checked?codePictures(b.text):{type:'code',text:b.text}
     return {type:b.type,png:b.png,src:b.src,label:b.label}
    })
-   const body=JSON.stringify({title:d.title,url:d.url,blocks})
+   const body=JSON.stringify({title:d.title,url:d.url,blocks,rightsConfirmed:rights.checked})
    if(new Blob([body]).size>18000000)throw Error('文章和圖片超過 18 MB，請分段處理。')
    const r=await fetch(api+'/publish',{method:'POST',headers:{'X-Bridge':'1','Content-Type':'application/json'},body,signal:AbortSignal.timeout(65000)})
    const result=await r.json()
@@ -177,6 +190,6 @@ function setupImport(d){
    publish.textContent='重新產生網址';publish.className='soft';$('copyGo').scrollIntoView({block:'nearest'})
    status.textContent='已嵌入 '+result.images+' 張圖片，有效至 '+new Date(result.expires).toLocaleString()+'。'+(result.issues.length?'第 '+result.issues.join('、')+' 個媒體未能擷取，已保留連結或標記，請先預覽。':'')
   }catch(e){status.textContent=e.name==='TimeoutError'?'建立網址逾時，請重試。':e.message}
-  finally{publish.disabled=option.disabled=$('back').disabled=false}
+  finally{rights.disabled=option.disabled=$('back').disabled=false;publish.disabled=!rights.checked}
  }
 }

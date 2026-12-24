@@ -11,7 +11,7 @@ console.log('Extraction and URL checks passed')
 import {publish,servePage,clean,importCode} from './imports.js'
 const objects=new Map()
 const bucket={put:async(k,v,o)=>objects.set(k,{body:v,httpMetadata:o.httpMetadata,size:new Blob([v]).size}),get:k=>objects.get(k),head:k=>objects.get(k)}
-const fixture={url:'https://example.org/story',title:'<Title>',blocks:[{type:'text',html:'<p onclick="bad()">hi<script>oops</script></p>'},{type:'code',text:' a < b\n  c'},{type:'table',png:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII='}]}
+const fixture={rightsConfirmed:true,url:'https://example.org/story',title:'<Title>',blocks:[{type:'text',html:'<p onclick="bad()">hi<script>oops</script></p>'},{type:'code',text:' a < b\n  c'},{type:'table',png:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII='}]}
 const out=await publish(fixture,new URL('https://example.net'),bucket)
 assert.equal(out.images,1)
 const path=new URL(out.link).pathname
@@ -29,3 +29,18 @@ assert.equal((await servePage(path+'/1.png',bucket,true)).headers.get('content-t
 assert.equal((await servePage(path.replace(/\d{13}/,'1000000000000'),bucket)).status,410)
 assert.equal((await servePage(path+'/1.svg',bucket)).status,404)
 console.log('Import page, asset and expiry checks passed')
+import {readFileSync} from 'node:fs'
+const demoUrl='https://tsy9542.github.io/medium-bridge/demo/'
+const demo=extract(readFileSync('demo.html','utf8'),demoUrl)
+assert.equal(demo.blocks.filter(b=>b.type==='table').length,1)
+assert.equal(demo.blocks.filter(b=>b.type==='code').length,1)
+assert(html.includes('<p>原文出處 · <a href="https://example.org/story">https://example.org/story</a></p>'))
+const size=objects.size
+for(const rightsConfirmed of [false,undefined,'true',1,null]){
+ await assert.rejects(publish({...fixture,rightsConfirmed},new URL('https://example.net'),bucket),/轉載權限/)
+}
+assert.equal(objects.size,size)
+const without=await publish({...fixture,url:''},new URL('https://example.net'),bucket)
+const noSource=await (await servePage(new URL(without.link).pathname,bucket)).text()
+assert(!noSource.includes('canonical')&&!noSource.includes('原文出處'))
+console.log('Demo, consent and attribution checks passed')
