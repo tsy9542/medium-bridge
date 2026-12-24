@@ -1,5 +1,7 @@
 # Medium Bridge
 
+[支持這個專案](https://sponsor.madebyseren.com/support?project=medium-bridge)
+
 **[直接使用網頁版](https://tsy9542.github.io/medium-bridge/)** · [網頁版說明與原始碼](web/)
 
 貼上公開文章網址或直接貼入正文，整理成適合 Medium 草稿的段落、程式碼、表格與圖片。勾選確認持有作品權利或已取得轉載授權後，按「產生 Medium 匯入網址」可建立有效 24 小時的公開頁，再按「複製並前往 Medium Import」，將網址貼入 [Medium Import](https://medium.com/p/import)。網頁版免安裝，可處理不同網站的公開 HTML。若來源拒絕讀取或需要 JavaScript，請改用「貼上內文」。轉換後請檢查圖表及格式再發布。
