@@ -8,7 +8,7 @@ assert.equal(story.blocks[4].src,'https://example.org/pic.png')
 assert(!JSON.stringify(story).includes('alert'))
 assert(story.blocks[0].html.includes('https://example.org/next'))
 console.log('Extraction and URL checks passed')
-import {publish,servePage,clean} from './imports.js'
+import {publish,servePage,clean,importCode} from './imports.js'
 const objects=new Map()
 const bucket={put:async(k,v,o)=>objects.set(k,{body:v,httpMetadata:o.httpMetadata,size:new Blob([v]).size}),get:k=>objects.get(k),head:k=>objects.get(k)}
 const fixture={url:'https://example.org/story',title:'<Title>',blocks:[{type:'text',html:'<p onclick="bad()">hi<script>oops</script></p>'},{type:'code',text:' a < b\n  c'},{type:'table',png:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII='}]}
@@ -17,7 +17,12 @@ assert.equal(out.images,1)
 const path=new URL(out.link).pathname
 const html=await (await servePage(path,bucket)).text()
 assert(html.includes('rel="canonical" href="https://example.org/story"'))
-assert(html.includes('<pre> a &lt; b\n  c</pre>'))
+assert(html.includes('<p><code>&#160;a &lt; b</code><br><code>&#160;&#160;c</code></p>'))
+assert(!html.includes('<pre>')&&!html.includes('>\n<'))
+assert.equal(clean('<h2>Title</h2>\n<p><br></p><p>&nbsp;</p><p> <em> </em> </p>\n<p>Text<br><br></p>'),'<h2>Title</h2><p>Text</p>')
+assert.equal(importCode(' \n\t\n'),'')
+assert.equal(importCode('\r\n| $P(Rain|Clouds)$ | **60%** |\r\n'),'<p><code>| $P(Rain|Clouds)$ | **60%** |</code></p>')
+assert.equal(importCode('## Forecast check\r\n\r\n| Measure | Value |\n| --- | --- |\n'),'<p><code>## Forecast check</code><br><br><code>| Measure | Value |</code><br><code>| --- | --- |</code></p>')
 assert(html.includes(out.link+'/1.png'))
 assert(!/onclick|<script>|<Title>/.test(html))
 assert.equal((await servePage(path+'/1.png',bucket,true)).headers.get('content-type'),'image/png')

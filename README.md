@@ -2,17 +2,13 @@
 
 **[直接使用網頁版](https://tsy9542.github.io/medium-bridge/)** · [網頁版說明與原始碼](web/)
 
-貼上公開文章網址或直接貼入正文，整理成適合 Medium 草稿的段落、程式碼、表格與圖片。按「產生 Medium 匯入網址」可建立有效 24 小時的公開頁，供 [Medium Import](https://medium.com/p/import) 讀取。網頁版免安裝，可處理不同網站的公開 HTML。若來源拒絕讀取或需要 JavaScript，請改用「貼上內文」。轉換後請檢查圖表及格式再發布。
-
-## Python 本機版（Seren 專用）
-
-將 Seren 個人網站的文章整理成能貼入 Medium 草稿的內容。支援 https://tsy9542.github.io/blog/ 和 https://tsy9542.github.io/en/blog/ 的單篇筆記。這是本機轉貼工具，不需 Medium 密碼，不會自動發文。
+貼上公開文章網址或直接貼入正文，整理成適合 Medium 草稿的段落、程式碼、表格與圖片。按「產生 Medium 匯入網址」可建立有效 24 小時的公開頁，再按「複製並前往 Medium Import」，將網址貼入 [Medium Import](https://medium.com/p/import)。網頁版免安裝，可處理不同網站的公開 HTML。若來源拒絕讀取或需要 JavaScript，請改用「貼上內文」。轉換後請檢查圖表及格式再發布。
 
 ## 先試一篇
 
 下載並解壓縮後，用 Chrome 或 Edge 開啟 Medium-Ready.html，即可試用已轉好的 OneNote 文章。這個檔案可單獨使用。若檔案預覽限制剪貼簿，請下載到電腦再用瀏覽器開啟。
 
-## 轉換新文章
+## 在電腦上執行本機工具
 
 需要 Python 3.10 以上和 Chrome 或 Edge。第一次啟動會在工具資料夾內建立 .venv 並從 PyPI 安裝 Playwright。請保留終端機視窗，使用完按 Ctrl+C 停止。瀏覽器沒有自動開啟時，請複製終端機顯示的本機網址。
 

@@ -139,13 +139,26 @@ function codePictures(text){
 function setupImport(d){
  const publish=$('publish'),status=$('publishStatus'),option=$('codePicture')
  option.checked=false;option.parentElement.hidden=!d.blocks.some(b=>b.type==='code')
- const reset=()=>{$('ready').hidden=true;status.textContent='';publish.textContent='產生 Medium 匯入網址';$('share').value=''}
+ const reset=()=>{$('ready').hidden=true;$('copyFeedback').textContent='';publish.className='primary';status.textContent='';publish.textContent='產生 Medium 匯入網址';$('share').value=''}
  reset();option.onchange=reset
  $('share').onclick=()=>$('share').select()
- $('copyLink').onclick=async()=>{
-  try{await navigator.clipboard.writeText($('share').value);toast('已複製網址，請貼到 Medium Import')}
-  catch{$('share').focus();$('share').select();toast('請複製已選取的網址')}
+ const transfer=async go=>{
+  const msg=$('copyFeedback')
+  try{await navigator.clipboard.writeText($('share').value)}
+  catch{
+   $('share').focus();$('share').select()
+   msg.textContent='瀏覽器未允許複製。請複製已選取的網址，再按下方連結。'
+   return
+  }
+  msg.textContent='已複製網址，請貼入 Medium Import。'
+  if(!go)return
+  const target=window.open('about:blank','_blank')
+  if(!target){msg.textContent='已複製網址。瀏覽器阻擋了新分頁，請按下方連結開啟。';return}
+  target.opener=null
+  target.location.replace($('importLink').href)
  }
+ $('copyLink').onclick=()=>transfer(false)
+ $('copyGo').onclick=()=>transfer(true)
  publish.onclick=async()=>{
   reset();publish.disabled=option.disabled=$('back').disabled=true
   status.textContent='正在整理圖文並建立公開匯入頁…'
@@ -161,7 +174,7 @@ function setupImport(d){
    const result=await r.json()
    if(!r.ok)throw Error(result.message||'暫存失敗')
    $('share').value=result.link;$('checkPage').href=result.link;$('ready').hidden=false
-   publish.textContent='重新產生網址'
+   publish.textContent='重新產生網址';publish.className='soft';$('copyGo').scrollIntoView({block:'nearest'})
    status.textContent='已嵌入 '+result.images+' 張圖片，有效至 '+new Date(result.expires).toLocaleString()+'。'+(result.issues.length?'第 '+result.issues.join('、')+' 個媒體未能擷取，已保留連結或標記，請先預覽。':'')
   }catch(e){status.textContent=e.name==='TimeoutError'?'建立網址逾時，請重試。':e.message}
   finally{publish.disabled=option.disabled=$('back').disabled=false}

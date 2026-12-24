@@ -6,4 +6,4 @@ await build({entryPoints:['worker.js'],bundle:true,minify:true,format:'esm',plat
 const {readFileSync}=await import('node:fs')
 mkdirSync('dist/pages',{recursive:true})
 writeFileSync('dist/pages/app.js',client)
-writeFileSync('dist/pages/index.html',readFileSync('index.html','utf8').replace('href="/"','href="./"').replace('src="/app.js"','src="./app.js"').replace('<head>','<head><meta name="referrer" content="no-referrer">'))
+writeFileSync('dist/pages/index.html',readFileSync('index.html','utf8').replace('href="/"','href="./"').replace('src="/app.js','src="./app.js').replace('<head>','<head><meta name="referrer" content="no-referrer">'))
